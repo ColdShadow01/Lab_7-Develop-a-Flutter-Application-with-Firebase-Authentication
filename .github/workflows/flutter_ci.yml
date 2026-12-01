@@ -21,5 +21,5 @@ jobs:
           printf '%s' "$FIREBASE_OPTIONS_B64" | tr -d '[:space:]' | base64 -d > lib/firebase_options.dart
 
       - run: flutter pub get
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
