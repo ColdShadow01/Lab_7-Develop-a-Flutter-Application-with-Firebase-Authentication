@@ -15,8 +15,10 @@ jobs:
           channel: stable
 
       - name: Restore git-ignored firebase_options.dart
+        env:
+          FIREBASE_OPTIONS_B64: ${{ secrets.FIREBASE_OPTIONS_B64 }}
         run: |
-          echo "${{ secrets.FIREBASE_OPTIONS_B64 }}" | base64 -d > lib/firebase_options.dart
+          printf '%s' "$FIREBASE_OPTIONS_B64" | tr -d '[:space:]' | base64 -d > lib/firebase_options.dart
 
       - run: flutter pub get
       - run: flutter analyze
