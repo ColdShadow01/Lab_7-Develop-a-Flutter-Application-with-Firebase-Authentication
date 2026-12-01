@@ -1,15 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 import 'login_page.dart';
 
 class SignUpPage extends StatefulWidget {
-  const SignUpPage({
-    super.key,
-    this.auth,
-    this.firestore,
-  });
+  const SignUpPage({super.key, this.auth, this.firestore});
 
   final FirebaseAuth? auth;
   final FirebaseFirestore? firestore;
@@ -61,10 +58,8 @@ class _SignUpPageState extends State<SignUpPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (_) => LoginPage(
-            auth: widget.auth,
-            firestore: widget.firestore,
-          ),
+          builder: (_) =>
+              LoginPage(auth: widget.auth, firestore: widget.firestore),
         ),
       );
     } on FirebaseAuthException catch (e) {
@@ -139,9 +134,11 @@ class _SignUpPageState extends State<SignUpPage> {
                     labelText: 'Password',
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscurePassword
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined),
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
                       onPressed: () =>
                           setState(() => _obscurePassword = !_obscurePassword),
                     ),
@@ -164,9 +161,11 @@ class _SignUpPageState extends State<SignUpPage> {
                     labelText: 'Confirm Password',
                     prefixIcon: const Icon(Icons.lock_reset_outlined),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscureConfirm
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined),
+                      icon: Icon(
+                        _obscureConfirm
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
                       onPressed: () =>
                           setState(() => _obscureConfirm = !_obscureConfirm),
                     ),
@@ -186,13 +185,13 @@ class _SignUpPageState extends State<SignUpPage> {
                   onPressed: _isLoading ? null : _signUp,
                   child: _isLoading
                       ? const SizedBox(
-                    height: 22,
-                    width: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      color: Colors.white,
-                    ),
-                  )
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
+                        )
                       : const Text('Create Account'),
                 ),
                 const SizedBox(height: 18),

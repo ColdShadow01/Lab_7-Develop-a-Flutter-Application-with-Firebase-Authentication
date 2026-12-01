@@ -1,15 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 import 'home_page.dart';
 
 class ServicePage extends StatefulWidget {
-  const ServicePage({
-    super.key,
-    this.auth,
-    this.firestore,
-  });
+  const ServicePage({super.key, this.auth, this.firestore});
 
   final FirebaseAuth? auth;
   final FirebaseFirestore? firestore;
@@ -36,19 +33,18 @@ class _ServicePageState extends State<ServicePage> {
 
   CollectionReference get _servicesRef => _firestore.collection('services');
 
-  IconData _getIcon(String? key) => _iconOptions[key] ?? Icons.miscellaneous_services_rounded;
+  IconData _getIcon(String? key) =>
+      _iconOptions[key] ?? Icons.miscellaneous_services_rounded;
 
   Future<void> _logout() async {
     await _auth.signOut();
     if (!mounted) return;
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(
-        builder: (_) => HomePage(
-          auth: widget.auth,
-          firestore: widget.firestore,
-        ),
+        builder: (_) =>
+            HomePage(auth: widget.auth, firestore: widget.firestore),
       ),
-          (route) => false,
+      (route) => false,
     );
   }
 
@@ -61,8 +57,9 @@ class _ServicePageState extends State<ServicePage> {
     final formKey = GlobalKey<FormState>();
     final titleController = TextEditingController(text: initialTitle);
     final descController = TextEditingController(text: initialDescription);
-    String selectedIcon =
-    _iconOptions.containsKey(initialIcon) ? initialIcon : 'build';
+    String selectedIcon = _iconOptions.containsKey(initialIcon)
+        ? initialIcon
+        : 'build';
     final isEditing = docId != null;
 
     showModalBottomSheet<void>(
@@ -186,9 +183,11 @@ class _ServicePageState extends State<ServicePage> {
                           if (!mounted) return;
                           ScaffoldMessenger.of(this.context).showSnackBar(
                             SnackBar(
-                              content: Text(isEditing
-                                  ? 'Service updated!'
-                                  : 'Service added!'),
+                              content: Text(
+                                isEditing
+                                    ? 'Service updated!'
+                                    : 'Service added!',
+                              ),
                               backgroundColor: AppTheme.primary,
                             ),
                           );
@@ -229,9 +228,8 @@ class _ServicePageState extends State<ServicePage> {
     if (confirmed != true) return;
     await _servicesRef.doc(docId).delete();
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Service deleted.')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Service deleted.')));
   }
 
   @override
@@ -271,126 +269,128 @@ class _ServicePageState extends State<ServicePage> {
       body: StreamBuilder<QuerySnapshot>(
         stream: _servicesRef.orderBy('createdAt', descending: true).snapshots(),
         builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (snapshot.hasError) {
-          return Center(
-            child: Text('Error loading services: ${snapshot.error}'),
-          );
-        }
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return Center(
+              child: Text('Error loading services: ${snapshot.error}'),
+            );
+          }
 
-        final docs = snapshot.data?.docs ?? [];
-        if (docs.isEmpty) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(32),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.inventory_2_outlined,
-                    size: 64,
-                    color: Colors.grey.shade400,
-                  ),
-                  const SizedBox(height: 16),
-                  const Text(
-                    'No services yet',
-                    style:
-                    TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    'Tap "Add Service" below to create your first listing.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: AppTheme.mutedText),
-                  ),
-                ],
-              ),
-            ),
-          );
-        }
-
-        return ListView.separated(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-          itemCount: docs.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 12),
-          itemBuilder: (context, index) {
-            final doc = docs[index];
-            final data = doc.data() as Map<String, dynamic>? ?? {};
-            final title = (data['title'] as String?) ?? 'Untitled';
-            final description = (data['description'] as String?) ?? '';
-            final iconKey = (data['icon'] as String?) ?? 'build';
-
-            return Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFCCFBF1),
-                      borderRadius: BorderRadius.circular(14),
+          final docs = snapshot.data?.docs ?? [];
+          if (docs.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.inventory_2_outlined,
+                      size: 64,
+                      color: Colors.grey.shade400,
                     ),
-                    child: Icon(
-                      _getIcon(iconKey),
-                      color: AppTheme.primary,
-                      size: 26,
+                    const SizedBox(height: 16),
+                    const Text(
+                      'No services yet',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          description,
-                          style: const TextStyle(
-                            fontSize: 13.5,
-                            color: AppTheme.mutedText,
-                            height: 1.4,
-                          ),
-                        ),
-                      ],
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Tap "Add Service" below to create your first listing.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppTheme.mutedText),
                     ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.edit_outlined, size: 20),
-                    color: AppTheme.primary,
-                    tooltip: 'Edit',
-                    onPressed: () => _openServiceForm(
-                      docId: doc.id,
-                      initialTitle: title,
-                      initialDescription: description,
-                      initialIcon: iconKey,
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.delete_outline, size: 20),
-                    color: Colors.red.shade600,
-                    tooltip: 'Delete',
-                    onPressed: () => _confirmDelete(doc.id, title),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
-          },
-        );
-      },
+          }
+
+          return ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+            itemCount: docs.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              final doc = docs[index];
+              final data = doc.data() as Map<String, dynamic>? ?? {};
+              final title = (data['title'] as String?) ?? 'Untitled';
+              final description = (data['description'] as String?) ?? '';
+              final iconKey = (data['icon'] as String?) ?? 'build';
+
+              return Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFCCFBF1),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        _getIcon(iconKey),
+                        color: AppTheme.primary,
+                        size: 26,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            description,
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              color: AppTheme.mutedText,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.edit_outlined, size: 20),
+                      color: AppTheme.primary,
+                      tooltip: 'Edit',
+                      onPressed: () => _openServiceForm(
+                        docId: doc.id,
+                        initialTitle: title,
+                        initialDescription: description,
+                        initialIcon: iconKey,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.delete_outline, size: 20),
+                      color: Colors.red.shade600,
+                      tooltip: 'Delete',
+                      onPressed: () => _confirmDelete(doc.id, title),
+                    ),
+                  ],
+                ),
+              );
+            },
+          );
+        },
       ),
     );
   }

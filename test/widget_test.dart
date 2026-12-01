@@ -22,29 +22,30 @@ void main() {
     expect(find.text('Login'), findsOneWidget);
   });
 
-  testWidgets('Shows ServicePage and displays services when signed in',
-          (tester) async {
-        final mockAuth = MockFirebaseAuth(
-          signedIn: true,
-          mockUser: MockUser(uid: 'u1', email: 'student@unimas.my'),
-        );
-        final fakeFirestore = FakeFirebaseFirestore();
+  testWidgets('Shows ServicePage and displays services when signed in', (
+    tester,
+  ) async {
+    final mockAuth = MockFirebaseAuth(
+      signedIn: true,
+      mockUser: MockUser(uid: 'u1', email: 'student@unimas.my'),
+    );
+    final fakeFirestore = FakeFirebaseFirestore();
 
-        await fakeFirestore.collection('services').add({
-          'title': 'Laptop Repair',
-          'description': 'Fast hardware and OS diagnostics.',
-          'icon': 'tech',
-          'createdAt': DateTime.now(),
-        });
+    await fakeFirestore.collection('services').add({
+      'title': 'Laptop Repair',
+      'description': 'Fast hardware and OS diagnostics.',
+      'icon': 'tech',
+      'createdAt': DateTime.now(),
+    });
 
-        await tester.pumpWidget(
-          MaterialApp(
-            home: ServicePage(auth: mockAuth, firestore: fakeFirestore),
-          ),
-        );
-        await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ServicePage(auth: mockAuth, firestore: fakeFirestore),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-        expect(find.text('ServeFlow Services'), findsOneWidget);
-        expect(find.text('Laptop Repair'), findsOneWidget);
-      });
+    expect(find.text('ServeFlow Services'), findsOneWidget);
+    expect(find.text('Laptop Repair'), findsOneWidget);
+  });
 }

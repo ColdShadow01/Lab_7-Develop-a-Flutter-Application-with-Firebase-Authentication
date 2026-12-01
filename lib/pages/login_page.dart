@@ -1,16 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 import 'service_page.dart';
 import 'signup_page.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({
-    super.key,
-    this.auth,
-    this.firestore,
-  });
+  const LoginPage({super.key, this.auth, this.firestore});
 
   final FirebaseAuth? auth;
   final FirebaseFirestore? firestore;
@@ -56,22 +53,19 @@ class _LoginPageState extends State<LoginPage> {
       );
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
-          builder: (_) => ServicePage(
-            auth: widget.auth,
-            firestore: widget.firestore,
-          ),
+          builder: (_) =>
+              ServicePage(auth: widget.auth, firestore: widget.firestore),
         ),
-            (route) => false,
+        (route) => false,
       );
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       final message = switch (e.code) {
         'invalid-credential' ||
         'wrong-password' ||
-        'user-not-found' =>
-        'Incorrect email or password.',
+        'user-not-found' => 'Incorrect email or password.',
         'too-many-requests' =>
-        'Too many failed attempts. Please try again later.',
+          'Too many failed attempts. Please try again later.',
         'network-request-failed' => 'No internet connection. Try again.',
         _ => e.message ?? 'Login failed. Please try again.',
       };
@@ -138,9 +132,11 @@ class _LoginPageState extends State<LoginPage> {
                     labelText: 'Password',
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
-                      icon: Icon(_obscurePassword
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined),
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
                       onPressed: () =>
                           setState(() => _obscurePassword = !_obscurePassword),
                     ),
@@ -157,13 +153,13 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: _isLoading ? null : _login,
                   child: _isLoading
                       ? const SizedBox(
-                    height: 22,
-                    width: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      color: Colors.white,
-                    ),
-                  )
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
+                        )
                       : const Text('Login'),
                 ),
                 const SizedBox(height: 18),

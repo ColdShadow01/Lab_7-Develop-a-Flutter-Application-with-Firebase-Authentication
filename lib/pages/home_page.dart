@@ -1,16 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 import 'login_page.dart';
 import 'signup_page.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({
-    super.key,
-    this.auth,
-    this.firestore,
-  });
+  const HomePage({super.key, this.auth, this.firestore});
 
   final FirebaseAuth? auth;
   final FirebaseFirestore? firestore;
@@ -93,10 +90,8 @@ class HomePage extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => SignUpPage(
-                        auth: auth,
-                        firestore: firestore,
-                      ),
+                      builder: (_) =>
+                          SignUpPage(auth: auth, firestore: firestore),
                     ),
                   );
                 },
@@ -110,10 +105,8 @@ class HomePage extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (_) => LoginPage(
-                        auth: auth,
-                        firestore: firestore,
-                      ),
+                      builder: (_) =>
+                          LoginPage(auth: auth, firestore: firestore),
                     ),
                   );
                 },
